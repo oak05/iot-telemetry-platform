@@ -8,7 +8,7 @@ Pattapon (CEDT student) is applying for internships for summer 2027 (roughly May
 
 It builds on his existing IoT course project: a gesture-controlled ESP32 car + Raspberry Pi 5 station (MediaPipe, MQTT, InfluxDB/Grafana, Gemini report). This repo rebuilds the telemetry backend as a production-style platform.
 
-## Current status: Stage 1 written, not yet run end to end
+## Current status: Stage 1 runs end to end (verified 2026-12-05)
 
 Done:
 - `cmd/ingest-svc`: MQTT subscribe → parse/validate → buffered channel → writer goroutine → Postgres. Health endpoints `/healthz` (liveness) and `/readyz` (MQTT subscribed + DB ping). Graceful shutdown in order: MQTT disconnect → close channel (mutex-guarded against late callbacks) → drain → HTTP shutdown.
@@ -18,22 +18,24 @@ Done:
 - `internal/config`: env vars (see README).
 - Dockerfile (multi-stage → distroless nonroot), docker-compose (Mosquitto + TimescaleDB + ingest-svc), Makefile.
 
-Not yet verified:
-- `go.mod` has **no requirements and there is no `go.sum`** — dependencies could not be downloaded in the chat sandbox. First step: `go mod tidy` (pulls `github.com/eclipse/paho.mqtt.golang` and `github.com/jackc/pgx/v5`).
-- The module path uses `github.com/pattapon/...` as a placeholder — replace with the real GitHub username in `go.mod` and all imports.
-- Code was only type-checked against stub interfaces; the real `make up` → `make fake-car` → `make psql` run has not happened yet. Expect small fixes.
+Verified on 2026-12-05: `go vet` clean, `make test` passes, `make up` → `make fake-car` → `make psql` shows rows from 3 cars, invalid readings logged and dropped, `/healthz` + `/readyz` return 200, SIGTERM exits 0 with "shutting down" → "bye".
+- Module path is `github.com/oak05/iot-telemetry-platform` (from the `gh` login; confirm it matches the public GitHub username).
+- Go 1.25+ is required (paho.mqtt v1.5.2 needs it); Dockerfile builds on `golang:1.25-alpine`. The official golang images set `GOTOOLCHAIN=local`, so the builder image version must satisfy `go.mod`.
+- Pattapon's `/usr/local/go` is the Intel (amd64) Go 1.23 on an Apple Silicon Mac; it works via auto-downloaded toolchains under Rosetta. Installing the darwin-arm64 build is recommended.
+
+Still open:
 - The `Reading` fields (gesture, speed 0–1, battery %, rssi) are guesses — adjust to what the real car publishes.
+- `cmd/fake-car` only handles SIGINT, not SIGTERM (fine for a dev tool).
 
 ## Next steps (in order)
 
-1. `go mod tidy`, `make test`, `make up`, `make fake-car`, `make psql` — get Stage 1 running for real and fix anything that breaks.
-2. Stage 1 extras from the README: unique `(device_id, ts)` + `ON CONFLICT DO NOTHING`, batch inserts, testcontainers integration test.
-3. Stage 2: `api-svc` (REST for dashboard + gRPC between services), GitHub Actions (lint, test, build, push GHCR, Trivy).
-4. Stage 3: k3s/k3d on the homelab, Helm chart, probes, HPA.
-5. Stage 4: ArgoCD, Prometheus/Grafana/Loki, 1 alert + 1 SLO, k6 load test with before/after numbers.
-6. Stage 5: Terraform + Ansible for a small cloud piece (free tier, destroy after).
-7. Stage 6: local LLM serving (llama.cpp/Ollama) + Q4 vs Q8 benchmark, RAG with pgvector, MCP server over the telemetry API.
-8. Stage 7: README polish, architecture diagram, demo GIF, blog post, resume bullets with numbers.
+1. Stage 1 extras from the README: unique `(device_id, ts)` + `ON CONFLICT DO NOTHING`, batch inserts, testcontainers integration test.
+2. Stage 2: `api-svc` (REST for dashboard + gRPC between services), GitHub Actions (lint, test, build, push GHCR, Trivy).
+3. Stage 3: k3s/k3d on the homelab, Helm chart, probes, HPA.
+4. Stage 4: ArgoCD, Prometheus/Grafana/Loki, 1 alert + 1 SLO, k6 load test with before/after numbers.
+5. Stage 5: Terraform + Ansible for a small cloud piece (free tier, destroy after).
+6. Stage 6: local LLM serving (llama.cpp/Ollama) + Q4 vs Q8 benchmark, RAG with pgvector, MCP server over the telemetry API.
+7. Stage 7: README polish, architecture diagram, demo GIF, blog post, resume bullets with numbers.
 
 Progress is tracked week by week in the "Internship Prep Tracker" sheet:
 https://claude.ai/artifact/WTWXYVedLzj2UBZqmeanwV

@@ -1,5 +1,5 @@
 # ---- Build stage: full Go toolchain ----
-FROM golang:1.24-alpine AS build
+FROM golang:1.25-alpine AS build
 WORKDIR /src
 
 # Cache dependencies separately from source so rebuilds are fast.

@@ -21,12 +21,9 @@ Production-style backend for the gesture-controlled IoT car: devices publish tel
 
 ## Run it locally
 
-Requires Go 1.24+ and Docker.
+Requires Go 1.25+ (paho.mqtt v1.5 needs it) and Docker.
 
 ```bash
-# 0. One-time: replace "pattapon" in go.mod and imports with your GitHub username, then
-go mod tidy            # downloads paho.mqtt + pgx and creates go.sum
-
 # 1. Tests
 make test
 

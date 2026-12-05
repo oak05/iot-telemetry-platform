@@ -21,9 +21,9 @@ import (
 
 	mqtt "github.com/eclipse/paho.mqtt.golang"
 
-	"github.com/pattapon/iot-telemetry-platform/internal/config"
-	"github.com/pattapon/iot-telemetry-platform/internal/store"
-	"github.com/pattapon/iot-telemetry-platform/internal/telemetry"
+	"github.com/oak05/iot-telemetry-platform/internal/config"
+	"github.com/oak05/iot-telemetry-platform/internal/store"
+	"github.com/oak05/iot-telemetry-platform/internal/telemetry"
 )
 
 func main() {

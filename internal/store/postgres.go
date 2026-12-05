@@ -10,7 +10,7 @@ import (
 
 	"github.com/jackc/pgx/v5/pgxpool"
 
-	"github.com/pattapon/iot-telemetry-platform/internal/telemetry"
+	"github.com/oak05/iot-telemetry-platform/internal/telemetry"
 )
 
 //go:embed migrations/*.sql
