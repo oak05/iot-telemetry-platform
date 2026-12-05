@@ -1,0 +1,33 @@
+services:
+  mosquitto:
+    image: eclipse-mosquitto:2
+    ports: ["1883:1883"]
+    volumes:
+      - ./deploy/mosquitto.conf:/mosquitto/config/mosquitto.conf:ro
+
+  db:
+    image: timescale/timescaledb:latest-pg16   # plain Postgres + time-series extras
+    environment:
+      POSTGRES_USER: telemetry
+      POSTGRES_PASSWORD: telemetry
+      POSTGRES_DB: telemetry
+    ports: ["5432:5432"]
+    volumes: [dbdata:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U telemetry"]
+      interval: 2s
+      retries: 15
+
+  ingest-svc:
+    build: .
+    environment:
+      MQTT_BROKER: tcp://mosquitto:1883
+      MQTT_TOPIC: telemetry/+
+      DATABASE_URL: postgres://telemetry:telemetry@db:5432/telemetry?sslmode=disable
+    ports: ["8080:8080"]
+    depends_on:
+      db: { condition: service_healthy }
+      mosquitto: { condition: service_started }
+
+volumes:
+  dbdata:
