@@ -1,11 +1,5 @@
 # IoT Telemetry Platform — context for Claude Code
 
-This project was started in a claude.ai chat (Dec 3–5, 2026) and moved here to continue in Claude Code.
-
-## Why this project exists
-
-Pattapon (CEDT student) is applying for internships for summer 2027 (roughly May–July 2027). This repo is the **one flagship portfolio project** meant to show the skills his top internship targets ask for: Go backend, DevOps/cloud/Kubernetes, and AI systems. See `docs/internship-plan.md` for the target roles and why each one matters.
-
 It builds on his existing IoT course project: a gesture-controlled ESP32 car + Raspberry Pi 5 station (MediaPipe, MQTT, InfluxDB/Grafana, Gemini report). This repo rebuilds the telemetry backend as a production-style platform.
 
 ## Current status: Stage 1 runs end to end (verified 2026-12-05)
