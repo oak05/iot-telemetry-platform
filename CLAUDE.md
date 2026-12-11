@@ -27,15 +27,19 @@ Still open:
 - The `Reading` fields (gesture, speed 0–1, battery %, rssi) are guesses — adjust to what the real car publishes.
 - `cmd/fake-car` only handles SIGINT, not SIGTERM (fine for a dev tool).
 
-## Next steps (in order)
+## Plan: finish by 31 Dec 2026 (decided 2026-12-11)
 
-1. Stage 1 extras from the README: unique `(device_id, ts)` + `ON CONFLICT DO NOTHING`, batch inserts, testcontainers integration test.
-2. Stage 2: `api-svc` (REST for dashboard + gRPC between services), GitHub Actions (lint, test, build, push GHCR, Trivy).
-3. Stage 3: k3s/k3d on the homelab, Helm chart, probes, HPA.
-4. Stage 4: ArgoCD, Prometheus/Grafana/Loki, 1 alert + 1 SLO, k6 load test with before/after numbers.
-5. Stage 5: Terraform + Ansible for a small cloud piece (free tier, destroy after).
-6. Stage 6: local LLM serving (llama.cpp/Ollama) + Q4 vs Q8 benchmark, RAG with pgvector, MCP server over the telemetry API.
-7. Stage 7: README polish, architecture diagram, demo GIF, blog post, resume bullets with numbers.
+The project now targets five internship roles: Opsta (DevOps), LINE MAN Wongnai (backend/platform), NIPA Cloud (cloud), T.C.C Technology (networking), True (network AI). Full plan and study guide: https://claude.ai/artifact/TZGq2UvfkWcd4oKANHQNot
+
+1. 11-14 Dec - Part 1: Stage 1 done; push to github.com/oak05 and be able to explain every file.
+2. 15-17 Dec - Part 2: CI in `.github/workflows/ci.yml` (vet, race tests, golangci-lint, image build, Trivy scan, push to GHCR on main). Written 2026-12-11, not yet run on GitHub.
+3. 18-22 Dec - Part 3: k3s on the homelab (Windows notebook, Linux VM), Helm chart, probes, limits, HPA, ArgoCD.
+4. 23-24 Dec - Part 7: homelab network: subnets/VLAN, firewall rules, WireGuard, network diagram.
+5. 25-27 Dec - Part 5: Prometheus metrics from Go, Grafana, one alert, one SLO, k6 load test with before/after numbers.
+6. 28-29 Dec - Parts 6 and 4 (stretch): anomaly-detection service (Python, FastAPI, Docker) on telemetry; Terraform for one cloud VM.
+7. 30-31 Dec - Part 8: README, diagram, demo GIF; update resume/CV/portfolio.
+
+Dropped from the old plan: api-svc/gRPC, local LLM and MCP agent. `docs/specs/stage-1-extras.md` is deferred: only pull in the dedup part (G1) if Part 5's load test needs it.
 
 Progress is tracked week by week in the "Internship Prep Tracker" sheet:
 https://claude.ai/artifact/WTWXYVedLzj2UBZqmeanwV
